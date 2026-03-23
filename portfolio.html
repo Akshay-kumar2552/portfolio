@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay's Portfolio </title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0f172a;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+}
+
+header {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#1e3a8a,#9333ea);
+  text-align: center;
+}
+/* Header image container */
+.header-image {
+  position: relative;   /* needed for absolute positioning of circles */
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 280px;
+}
+
+/* Base style for all circles */
+.circle-line {
+  position: absolute;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Individual circle sizes and rotation speed */
+.circle-line1 {
+  width: 360px;
+  height: 360px;
+  animation: rotateCircle 20s linear infinite;
+}
+
+.circle-line2 {
+  width: 300px;
+  height: 300px;
+  border-color: rgba(255,255,255,0.15);
+  animation: rotateCircle 15s linear infinite reverse;
+}
+
+.circle-line3 {
+  width: 240px;
+  height: 240px;
+  border-color: rgba(255,255,255,0.1);
+  animation: rotateCircle 10s linear infinite;
+}
+
+/* Rotation keyframes */
+@keyframes rotateCircle {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Profile image on top of circles */
+.header-image img {
+  position: relative;
+  width: 350px;        /* adjust size as you like */
+  height: 350px;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  box-shadow: 0 0 35px #38bdf8;
+  z-index: 1;          /* above circles */
+}
+
+/* Container for header content */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 10%;
+  height: 100vh;
+  gap: 50px;
+  flex-wrap: wrap; /* responsive for mobile */
+}
+
+/* Left column: text */
+.header-text {
+  flex: 1;
+  color: white;
+  min-width: 280px;
+  text-align: left;       /* aligns text to the left */
+  display: flex;
+  flex-direction: column; /* stack heading and paragraph vertically */
+  justify-content: center; /* center vertically in the column */
+}
+
+/* Right column: image */
+.header-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 280px;
+}
+
+.header-image img {
+  width: 350px; /* slightly larger */
+  height: 350px;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  box-shadow: 0 0 35px #38bdf8;
+}
+
+
+header h1 {
+  font-size: 50px;
+}
+
+.typing {
+  border-right: 2px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 3s steps(30,end) forwards, blink .7s infinite;
+}
+
+@keyframes typing {
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+section {
+  padding: 80px 10%;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  background: rgba(255,255,255,0.1);
+}
+
+.progress {
+  background: #333;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.progress div {
+  height: 10px;
+  background: #38bdf8;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #38bdf8;
+  color: black;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #020617;
+}
+.section-bg {
+  background: linear-gradient(135deg,#1e3a8a,#9333ea);
+  color: white;
+  min-height: 100vh;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <div class="header-container">
+    <!-- Left Side: Text Content -->
+    <div class="header-text">
+      <h1>Hi, I am Akshay</h1>
+      <h3 class="typing">I am a Software Engineer 🚀</h3>
+      <h4 class="typing">And a Full-Stack Developer</h4>
+      <p>
+        Driven by curiosity and a love for learning, I embrace challenges as opportunities to grow.
+        Passionate about frontend technologies like React JS, I strive to build clean, innovative solutions.
+        With dedication, a positive mindset, and a commitment to excellence, I aim to create impact
+        and continuously evolve as a developer.
+      </p>
+    </div>
+
+    <!-- Right Side: Profile Image -->
+ <div class="header-image">
+  <!-- Rotating circle lines behind the image -->
+  <div class="circle-line circle-line1"></div>
+  <div class="circle-line circle-line2"></div>
+  <div class="circle-line circle-line3"></div>
+
+  <!-- Profile Image -->
+  <img src="akshay.jpeg" alt="Akshay">
+ </div>
+  </div>
+</header>
+
+<section id="about" class="section-bg" data-aos="fade-up">
+  <h2>👨‍💻 About Me</h2>
+
+  <div class="about-text-container">
+    <!-- About Text -->
+    <p>
+      I am a motivated and versatile individual, always eager to take on new challenges 🚀.
+      Currently diving deeper into frontend technologies like React JS 💻 and Node.js 🌐.
+      With a passion for learning and delivering high-quality results, I embrace every opportunity
+      to grow and make a meaningful impact.
+    </p>
+
+    <!-- Highlight Cards with AOS animation -->
+    <div class="about-cards">
+      <div class="card" data-aos="fade-up" data-aos-delay="100">💡 Passionate Learner</div>
+      <div class="card" data-aos="fade-up" data-aos-delay="200">🖥 Full-Stack Developer</div>
+      <div class="card" data-aos="fade-up" data-aos-delay="300">🧩 Problem Solver</div>
+      <div class="card" data-aos="fade-up" data-aos-delay="400">🎯 Goal-Oriented</div>
+      <div class="card" data-aos="fade-up" data-aos-delay="500">📚 Continuous Learner</div>
+      <div class="card" data-aos="fade-up" data-aos-delay="600">⚡ Quick Adopter</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section-bg">
+  <h2>🛠 Skills</h2>
+  <div class="cards">
+   <div class="card" data-aos="zoom-in">
+  <img src="pyhtonlogo.png" alt="Python Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+  Python
+  <div class="progress"><div style="width:90%"></div></div>
+</div>
+    <div class="card" data-aos="zoom-in">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" 
+     alt="HTML Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+      HTML
+      <div class="progress"><div style="width:85%"></div></div>
+    </div>
+    <div class="card" data-aos="zoom-in">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" 
+     alt="CSS Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+      CSS
+      <div class="progress"><div style="width:80%"></div></div>
+    </div>
+    <div class="card" data-aos="zoom-in">
+      <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg" 
+     alt="Java Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+      JAVA
+      <div class="progress"><div style="width:79%"></div></div>
+    </div>
+     <div class="card" data-aos="zoom-in">
+      <img src="https://upload.wikimedia.org/wikipedia/en/d/dd/MySQL_logo.svg" 
+     alt="MySQL Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+      MY SQL
+      <div class="progress"><div style="width:85%"></div></div>
+    </div>
+     <div class="card" data-aos="zoom-in">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" 
+     alt="JavaScript Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+      JAVA SCRIPT
+      <div class="progress"><div style="width:82%"></div></div>
+    </div>
+    <div class="cards">
+   <div class="card" data-aos="zoom-in">
+  <img src="datastructurelogo.jpeg" alt="Data Structure Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+  DARA STRUCTURE
+  <div class="progress"><div style="width:90%"></div></div>
+    </div>
+     <div class="card" data-aos="zoom-in">
+     <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/C_Logo.png" 
+     alt="C/C++ Logo" style="width:20px; vertical-align:middle; margin-right:5px;">
+      C/C++
+      <div class="progress"><div style="width:90%"></div></div>
+    </div>
+    
+  </div>
+</section>
+
+<section id="projects" class="section-bg">
+  <h2>🚗 Projects</h2>
+  <div class="cards">
+    <div class="card" data-aos="fade-right">
+      <h3>Traffic Congestion Prediction</h3>
+      <p>
+        Developed a Machine Learning model to predict traffic congestion using weather and time data.
+      </p>
+      <p><b>Tech:</b> Python, ML, Streamlit</p>
+      <button>View Project</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section-bg" data-aos="fade-up">
+  <h2>📬 Contact</h2>
+  <p style="text-align:center;">
+    Email: kashyapakshay2552@gmail.com <br><br>
+    <button>Download Resume</button>
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 Akshay Kashyap</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1000,
+});
+</script>
+
+</body>
+</html>
